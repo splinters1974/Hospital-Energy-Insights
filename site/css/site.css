@@ -788,3 +788,10 @@ button, input, select, textarea { font-family: inherit; }
 .ref-list li { display: flex; flex-direction: column; gap: 2px; }
 .ref-list a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ref-list span { font-size: 15px; color: var(--text-2); }
+.sister-logo img { display: block; height: 64px; width: auto; }
+
+/* Related tools page */
+.tool-block { margin: 40px 0 48px; scroll-margin-top: 100px; }
+.tool-who { margin: -6px 0 14px; color: var(--teal, var(--blue)); font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.figure.screen img { border: 1px solid var(--field, #d8dee6); border-radius: 10px; box-shadow: 0 10px 30px rgba(11, 37, 58, 0.12); }
+.prose a.btn-teal, .prose a.btn-teal:hover { color: #fff; text-decoration: none; }

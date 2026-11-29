@@ -581,7 +581,7 @@ SECTOR_DATA = [
    'Expect a steady base with peaks around shift changes. As electric ambulances and support vehicles arrive, charging creates new, large peaks that can arrive at the same time every day.',
    ['Peaks at shift changes against the agreed supply capacity', 'Room for EV charging before any chargers are ordered', 'Workshop and make-ready equipment left running between shifts', 'Heating in vehicle bays and stores', 'Daytime demand that solar could cover'],
    'Use the 24-7 preset for operational stations, and the clinic or office preset for administration buildings with set hours.',
-   'Fleet electrification is a capacity project. Use the headroom check with your planned chargers as a test load, and look at smart charging to keep within the limit. See <a href="hospital-electrical-capacity.html">electrical capacity</a>.',
+   'Fleet electrification is a capacity project. Use the headroom check with your planned chargers as a test load, and look at smart charging to keep within the limit. Council depots face the same question, covered in the <a href="https://cityenergypartnerships.co.uk/depots-and-fleet.html" rel="noopener">City Energy Partnerships guide to depots and fleet</a>. See <a href="hospital-electrical-capacity.html">electrical capacity</a>.',
    [('How much capacity do EV chargers need?', 'As an illustration, two 50 kW rapid chargers running together need about 100 kW. Smart charging can spread the load so fewer chargers run at full power at once.'),
     ('Can solar help with EV charging?', 'It can cover some daytime charging, but vehicles often charge overnight. Batteries can store solar for later use.')]),
 ]

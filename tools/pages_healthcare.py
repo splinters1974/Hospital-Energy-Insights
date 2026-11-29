@@ -240,13 +240,13 @@ PAGES.append(guide_page(
 <ul>
 <li><strong>Power purchase agreement (PPA).</strong> A funder pays for, owns and maintains a solar system on your site, and you buy its electricity at an agreed rate. No capital, but a long contract. It suits constant-load sites like hospitals. See <a href="paying-for-solar.html">paying for solar</a>.</li>
 <li><strong>Energy performance contract (EPC).</strong> A contractor designs, installs and often maintains a package of measures, and guarantees the savings. Frameworks such as RE:FIT are commonly used to procure them.</li>
-<li><strong>Energy services or heat-as-a-service.</strong> A partner builds and runs an energy centre and sells heat and power to the site over a long term.</li>
+<li><strong>Energy services or heat-as-a-service.</strong> A partner builds and runs an energy centre and sells heat and power to the site over a long term. Councils use similar long-term partnerships across whole estates, and <a href="https://cityenergypartnerships.co.uk/energy-partnerships.html" rel="noopener">City Energy Partnerships explains how they are structured</a>.</li>
 <li><strong>Your own capital.</strong> The cheapest money if you have it. Measured half-hourly data and a clear payback make the case at a capital planning group far stronger.</li>
 </ul>
 
 <h2 id="ready">Being ready when money appears</h2>
 {photo('hc-strategy-meeting', 'An estates, finance and clinical team reviewing a hospital decarbonisation roadmap and site plans', 'Funding rounds reward trusts that can show their data, plans and surveys straight away.')}
-<p>Recent rounds have rewarded trusts that could move quickly. What helps most:</p>
+<p>Recent rounds have rewarded trusts that could move quickly. Our sister site keeps a <a href="https://cityenergypartnerships.co.uk/funding-tracker.html" rel="noopener">public sector funding tracker</a> with open and expected rounds. What helps most:</p>
 <ol>
 <li>A current heat decarbonisation plan, with each site's plant and replacement dates.</li>
 <li>Twelve months of half-hourly data for every meter, analysed, so you can show base load, peaks and headroom straight away.</li>
