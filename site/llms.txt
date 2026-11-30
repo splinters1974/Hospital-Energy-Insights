@@ -52,6 +52,7 @@ Method in brief: base load is the 5th percentile of valid half-hourly demand; ou
 
 ## Sectors
 
+- [Related free energy tools from the same team](https://hospitalenergy.co.uk/related-tools): Sister sites from the same team: City Energy Partnerships, Half Hourly Insights, UK Solar Calculator, with what each is for.
 - [Energy and net zero for independent hospitals](https://hospitalenergy.co.uk/private-hospitals): Private and independent hospitals: ESOS Phase 4 (qualification 31 Dec 2026, notify by 5 Dec 2027), SECR, NHS supplier carbon reduction plans (all procurements since April 2024; 2027 standard for contracts of £5m a year or more), IHPN net zero by 2035, solar and efficiency.
 - [Acute hospital electricity: HH data, capacity and solar](https://hospitalenergy.co.uk/acute-hospitals): Acute hospitals: what normal half-hourly demand looks like, what to check first, how to set the hours, and the capacity and solar questions.
 - [Community and mental health sites: energy and HH data](https://hospitalenergy.co.uk/community-and-mental-health): Community and mental health sites: what normal half-hourly demand looks like, what to check first, how to set the hours, and the capacity and solar questions.

@@ -17,6 +17,7 @@ from pathlib import Path
 import kit
 from kit import NAME, OPERATOR, SITE_URL, layout, url
 from pages_core import core_pages
+from pages_related import PAGES as RELATED_PAGES
 from pages_guides import PAGES as GUIDE_PAGES
 from pages_data import PAGES as DATA_PAGES
 from pages_prices import PAGES as PRICE_PAGES
@@ -112,7 +113,7 @@ def sitemap(pages):
 
 
 def main():
-    pages = core_pages() + HEALTH_PAGES + GUIDE_PAGES + SOLAR_PAGES + SOLAR_HEALTH_PAGES + SOLAR_GUIDE_PAGES + DATA_PAGES + PRICE_PAGES
+    pages = core_pages() + RELATED_PAGES + HEALTH_PAGES + GUIDE_PAGES + SOLAR_PAGES + SOLAR_HEALTH_PAGES + SOLAR_GUIDE_PAGES + DATA_PAGES + PRICE_PAGES
     seo_meta.apply(pages)
     update_dates(pages)
     for p in pages:

@@ -16,8 +16,8 @@
  },
  "ambulance-stations-and-fleet.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-23",
-  "fingerprint": "e0983c47a7ef9202"
+  "modified": "2026-11-29",
+  "fingerprint": "25128336a8cc90b9"
  },
  "base-load.html": {
   "published": "2026-11-18",
@@ -41,8 +41,8 @@
  },
  "decarbonisation-funding.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-22",
-  "fingerprint": "4411eb5789dc6dea"
+  "modified": "2026-11-29",
+  "fingerprint": "9d2b01559eae52cc"
  },
  "electricity-benchmarks.html": {
   "published": "2026-11-18",
@@ -208,6 +208,11 @@
   "published": "2026-11-18",
   "modified": "2026-11-22",
   "fingerprint": "00d05409c8fe2273"
+ },
+ "related-tools.html": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29",
+  "fingerprint": "64ede5ab6aa1fd65"
  },
  "sample-report.html": {
   "published": "2026-11-18",
