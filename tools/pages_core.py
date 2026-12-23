@@ -340,7 +340,7 @@ PAGES['contact.html'] = ('Contact | Hospital Energy Insights',
     <div><dt>Coverage</dt><dd>Across the UK</dd></div>
   </dl>
 </div>
-<form class="form" id="enquiry" method="POST" action="{FORM_ENDPOINT}">
+<form class="form" id="enquiry" method="POST" action="{FORM_ENDPOINT}" data-ga-ajax>
   <input type="hidden" name="_subject" value="New Hospital Energy Insights enquiry">
   <input type="hidden" name="site" value="Hospital Energy Insights">
   <input type="hidden" name="from_page" id="fromPage" value="">
