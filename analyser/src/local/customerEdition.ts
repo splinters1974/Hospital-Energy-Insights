@@ -57,7 +57,11 @@ let template: string | null = null;
 /** Call once at start-up, before React changes the page. */
 export function captureTemplate() {
   if (typeof document === 'undefined' || template) return;
-  template = `<!doctype html>\n${document.documentElement.outerHTML}`;
+  // Customer dashboards never carry the website's analytics: strip the tags before using the page as the template
+  template = `<!doctype html>\n${document.documentElement.outerHTML}`
+    .replace(/<script\b[^>]*googletagmanager\.com[^>]*>\s*<\/script>/gi, '')
+    .replace(/<script\b[^>]*google-analytics\.com[^>]*>\s*<\/script>/gi, '')
+    .replace(/<script\b[^>]*\/js\/analytics\.js[^>]*>\s*<\/script>/gi, '');
 }
 
 /** The sealed block in this page, if it is a customer edition. */

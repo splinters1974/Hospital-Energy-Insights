@@ -14,6 +14,7 @@
  * from the one set of metrics worked out from it. Changing any setting
  * derives them again.
  */
+import { track } from './siteAnalytics';
 import type {
   UploadResponse, SolarSizeResponse, SizingValues, AnalyserOverview,
   DayProfileResponse, LoadDurationResponse, DayNightResponse, WeekResponse,
@@ -503,6 +504,7 @@ export async function downloadAnalyserReport(sessionId: string, siteName: string
   void siteName;
   const { input, name } = await reportInput(sessionId, opts);
   saveBlob(buildAnalyserReport(input), `${slug(name)}-hh-analysis.pdf`);
+  track('report_export', { report_type: 'site_pdf' });
 }
 
 /** The same report as one PDF per chart, zipped so it arrives as one download. */
@@ -571,6 +573,7 @@ export async function downloadSiteSummary(id: string) {
   await yieldToUi();
   const data = siteReportData(id);
   saveBlob(buildSiteSummary(data), `${slug(data.site.settings.name)}-site-summary.pdf`);
+  track('report_export', { report_type: 'site_pdf' });
 }
 
 export async function downloadPortfolioReport(title: string) {
@@ -583,6 +586,7 @@ export async function downloadPortfolioReport(title: string) {
     carpet: carpetFor(s), carbon,
   })), listOpportunities(ranked), { includeNotes: !customerMode || editionIncludesNotes });
   saveBlob(pdf, title ? `${slug(title)}-portfolio-review.pdf` : 'portfolio-review.pdf');
+  track('report_export', { report_type: 'portfolio_pdf' });
 }
 
 export async function downloadExcel(title: string, ids?: string[]) {
@@ -598,6 +602,7 @@ export async function downloadExcel(title: string, ids?: string[]) {
   });
   saveBlob(book, `${slug(title || 'portfolio')}-${customerMode ? 'summary' : 'hh-data'}.xlsx`,
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  track('report_export', { report_type: 'excel' });
 }
 
 /** The sites table as shown, in the order shown, as a one-sheet workbook. */
@@ -606,6 +611,7 @@ export async function downloadSitesTable(title: string, sites: TableSite[]) {
   await yieldToUi();
   saveBlob(buildSitesTableWorkbook(title, sites, defaultRateP), `${slug(title || 'portfolio')}-sites.xlsx`,
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  track('report_export', { report_type: 'excel' });
 }
 
 // --- Serialising sites: projects and editions -------------------------------------------
@@ -679,6 +685,7 @@ export async function downloadCustomerEdition(customer: string, password: string
   };
   const html = editionHtml(await seal(data, password));
   saveBlob(new TextEncoder().encode(html), `${slug(customer)}-energy-dashboard.html`, 'text/html');
+  track('report_export', { report_type: 'customer_dashboard' });
 }
 
 /** Unlock the sealed data in a customer edition and load its sites. */

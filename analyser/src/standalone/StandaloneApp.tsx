@@ -3,6 +3,7 @@
  * associated with closed-hours use, with an estate-wide opportunities list,
  * like-for-like comparisons, and the full analysis behind every site.
  */
+import { track } from '../local/siteAnalytics';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { COMPANY_FULL, IS_HHI, LOGO, PREPARED } from '../local/brand';
@@ -97,6 +98,7 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
   const [exporting, setExporting] = useState<string | null>(null);
 
   const refresh = useCallback(() => setSites(listSites()), []);
+  useEffect(() => { if (!isCustomer) track('tool_open', { tool_category: 'analyser' }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const unsaved = isCustomer && hasUnsavedCustomerChanges();
   useEffect(() => {
     if (!unsaved) return;
@@ -127,8 +129,11 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
     setRate(getDefaultRate());
   }
 
-  async function addFiles(files: File[]) {
+  async function addFiles(files: File[], from?: unknown) {
+    // Callers such as the drop zone may pass other arguments, so only the exact word 'sample' counts as sample data
+    const source = from === 'sample' ? 'sample' : 'own_data';
     const failed: { file: string; message: string }[] = [];
+    if (!isCustomer && files.length) track('analysis_start', { analysis_source: source });
     for (let i = 0; i < files.length; i++) {
       setBusy(`Reading ${files[i].name} (${i + 1} of ${files.length})…`);
       try {
@@ -140,6 +145,7 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
     setErrors(failed);
     setBusy(null);
     refresh();
+    if (!isCustomer && failed.length < files.length) track('analysis_complete', { analysis_source: source });
   }
 
   /** Public site only: load a year of made-up readings so people can try the analyser without their own file. */
@@ -149,7 +155,7 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
       const res = await fetch(SAMPLE_URL);
       if (!res.ok) throw new Error(String(res.status));
       const file = new File([await res.blob()], SAMPLE_NAME, { type: 'text/csv' });
-      await addFiles([file]);
+      await addFiles([file], 'sample');
     } catch {
       setErrors([{ file: 'Sample data', message: 'The sample data could not be loaded. Check your internet connection and try again.' }]);
       setBusy(null);

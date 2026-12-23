@@ -471,7 +471,7 @@
     </button>
   </div>
 </nav>
-<main class="calc-page" id="main">
+<main class="calc-page" id="main" data-ga-tool="solar_calculator" data-ga-category="healthcare">
   <div class="calc-head">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <span>Solar calculator</span></nav>
     <h1>Solar calculator for healthcare sites</h1>
@@ -828,16 +828,28 @@
   // coarse, non-identifying properties only. It must never send a
   // visitor's email address, and must never break the calculator.
   let _trackedCalc = false;
+  // Analytics: fixed event names and fixed labels only. Never sizes, prices, results, addresses or emails.
+  // Goes through the site's checked analytics route, and does nothing if analytics is off or blocked.
+  var GA_TOOL = { tool_id: 'solar_calculator', tool_category: 'healthcare' };
   function track(event, props) {
     try {
-      if (typeof window.plausible === 'function') {
-        window.plausible(event, props ? { props: props } : undefined);
-      }
-      if (window.fathom && typeof window.fathom.trackEvent === 'function') {
-        window.fathom.trackEvent(event);
-      }
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', event, props || {});
+      var A = window.siteAnalytics; if (!A) return;
+      var t = function (n, p) { A.track(n, Object.assign({ tool_id: GA_TOOL.tool_id }, p || {})); };
+      switch (event) {
+        case 'calculation_completed':
+          t('calculation_complete', { tool_category: GA_TOOL.tool_category });
+          t('tool_action', { action: (props && props.battery ? 'result_with_battery' : 'result_solar_only') });
+          break;
+        case 'mode_selected': t('tool_action', { action: props && props.mode === 'map' ? 'mode_map' : 'mode_manual' }); break;
+        case 'battery_toggled': t('tool_action', { action: props && props.on ? 'battery_on' : 'battery_off' }); break;
+        case 'report_gate_opened': t('tool_action', { action: 'report_form_opened' }); break;
+        case 'report_requested':
+          t('report_export', { report_type: 'proposal_pdf' });
+          A.track('generate_lead', { form_id: 'solar_report' });
+          break;
+        case 'supporting_notes_downloaded': t('report_export', { report_type: 'supporting_notes_pdf' }); break;
+        case 'tax_prompt_clicked': t('tool_action', { action: 'tax_prompt' }); break;
+        case 'hh_prompt_clicked': t('tool_action', { action: 'hh_data_prompt' }); break;
       }
     } catch (e) { /* analytics is never allowed to break the page */ }
   }
@@ -1267,6 +1279,7 @@
   function onBatteryToggle() {
     const on = document.getElementById('batteryToggle').checked;
     document.getElementById('batteryPreview').style.display = on ? 'block' : 'none';
+    track('battery_toggled', { on: on });
     if (on) updateBatteryPreview();
     saveState();
   }
@@ -1693,7 +1706,7 @@
       // Update UI
       txt.textContent = 'Sent!';
       showModalMsg('Done. Your PDF is downloading and your summary is on its way to ' + email + '.', 'success');
-      track('report_requested', { size: sizeBand(_r.systemSizeKw), funding: _funding });
+      track('report_requested');
       // Auto-close after 2s, direct DOM manipulation to avoid any event-guard issues
       setTimeout(() => {
         const m = document.getElementById('emailModal');
@@ -2621,9 +2634,7 @@
     if (!_trackedCalc) {
       _trackedCalc = true;
       track('calculation_completed', {
-        mode:  isMapMode ? 'map' : 'manual',
-        mount: roofType,
-        size:  sizeBand(data && data.results ? data.results.systemSizeKw : 0),
+        battery: !!(document.getElementById('batteryToggle') || {}).checked,
       });
     }
     if (!LIVE_MODE) document.getElementById('resultsCol').scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });

@@ -340,7 +340,7 @@ PAGES['contact.html'] = ('Contact | Hospital Energy Insights',
     <div><dt>Coverage</dt><dd>Across the UK</dd></div>
   </dl>
 </div>
-<form class="form" id="enquiry" method="POST" action="{FORM_ENDPOINT}" data-ga-ajax>
+<form class="form" id="enquiry" method="POST" action="{FORM_ENDPOINT}">
   <input type="hidden" name="_subject" value="New Hospital Energy Insights enquiry">
   <input type="hidden" name="site" value="Hospital Energy Insights">
   <input type="hidden" name="from_page" id="fromPage" value="">
@@ -376,7 +376,12 @@ document.getElementById('enquiry').addEventListener('submit', async (e) => {{
   btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
   try {{
     const res = await fetch(form.action, {{ method: 'POST', body: new FormData(form), headers: {{ Accept: 'application/json' }} }});
-    if (res.ok) {{ window.location.href = 'thanks.html'; return; }}
+    if (res.ok) {{
+      // Count the enquiry only once the form service has accepted it, then go to the thank-you page
+      var go = function () {{ window.location.href = 'thanks.html'; }};
+      if (window.siteAnalytics) window.siteAnalytics.track('generate_lead', {{ form_id: 'enquiry' }}, {{ then: go }}); else go();
+      return;
+    }}
     const data = await res.json().catch(() => ({{}}));
     err.textContent = (data.errors || []).map((x) => x.message).join(' ') || 'Something went wrong. Please try again, or email us instead.';
   }} catch {{
