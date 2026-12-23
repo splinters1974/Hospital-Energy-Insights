@@ -382,6 +382,8 @@ def layout(page):
     return clean_links(f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-40NSQL1KRD"></script>
+  <script src="/js/analytics.js"></script>
   <meta charset="UTF-8">
 {base}  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{page.title}</title>
@@ -442,7 +444,7 @@ def layout(page):
       </div>
       <div class="footer-col">
         <div class="footer-col-title">About</div>
-        <ul><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="guides.html">All guides</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul>
+        <ul><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="guides.html">All guides</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#analytics">Analytics settings</a></li><li><a href="terms.html">Terms of use</a></li></ul>
       </div>
     </div>
     <div class="footer-bottom">

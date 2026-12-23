@@ -85,6 +85,8 @@ def head():
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-40NSQL1KRD"></script>
+  <script src="/js/analytics.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{TITLE}</title>
