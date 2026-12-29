@@ -86,3 +86,7 @@ by the NHS. These are set at the top of `tools/kit.py`.
 - **Enquiry form:** posts to a Formspree form (`FORM_ENDPOINT` in `tools/pages_core.py`), currently the Half Hourly Insights one. Create a Formspree form for this site that delivers to the owner's inbox, and put its ID in `FORM_ENDPOINT`. The delivery address lives in Formspree, so it never appears in the page code.
 - **Leads:** calculator report requests and customer-edition details are emailed through EmailJS to `LEAD_EMAIL` in `tools/kit.py` (and `analyser/src/local/editionLead.ts`), now `enquiries@hospitalenergy.co.uk`.
 - **Images:** add photos to `site/images/heroes/` and `site/images/photos/` (see `tools/make_heroes.py`). Keep NHS logos out of every image.
+
+## IndexNow
+
+`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `2fc9b2846235f61bc276a7d1ef185561.txt` at the site root; don't delete it.
