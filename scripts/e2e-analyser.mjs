@@ -49,10 +49,24 @@ async function waitForServer() {
 }
 
 const external = [];
+// Google Analytics is the one outside service on the analyser. It is served a stand-in, so test
+// runs are never counted as visits, and everything the page hands to it is kept for checking.
+const GA = /^https:\/\/(www\.googletagmanager\.com|([a-z0-9-]+\.)*google-analytics\.com)\//;
+const gaCalls = [];
 const pageErrors = [];
 async function newPage(browser, opts = {}) {
   const context = await browser.newContext({ acceptDownloads: true, locale: 'en-GB', viewport: { width: 1366, height: 900 }, ...opts });
-  context.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob):/.test(u)) external.push(u); });
+  await context.route(GA, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await context.exposeBinding('__gaCall', (_, json) => { gaCalls.push(JSON.parse(json)); });
+  await context.addInitScript(() => {
+    const push = Array.prototype.push;
+    window.dataLayer = [];
+    window.dataLayer.push = function (...items) {
+      for (const a of items) window.__gaCall(JSON.stringify(Array.from(a)));
+      return push.apply(this, items);
+    };
+  });
+  context.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob):/.test(u) && !GA.test(u)) external.push(u); });
   const page = await context.newPage();
   page.on('pageerror', (e) => pageErrors.push(String(e)));
   page.on('dialog', (d) => d.accept());
@@ -258,6 +272,15 @@ try {
   server.kill('SIGTERM');
 }
 
+// Events may carry only short fixed identifiers: no results, meter data, file or site names.
+const gaEvents = gaCalls.filter((c) => c[0] === 'event');
+const FIXED = /^[a-z0-9_.-]{1,60}$/;
+const PARAMS = ['tool_id', 'calculator_id', 'tool_category', 'action', 'analysis_source', 'report_type', 'method', 'form_id',
+  'file_extension', 'link_type', 'link_domain', 'social', 'transport_type', 'event_timeout'];
+const badEvents = gaEvents.filter(([, , p]) => Object.entries(p || {}).some(([k, v]) => !PARAMS.includes(k) || !FIXED.test(String(v))));
+const leaks = gaCalls.filter((c) => /example-office|example-hospital|notes\.csv|79,?191|2,?776/i.test(JSON.stringify(c)));
+check(gaEvents.some((e) => e[1] === 'analysis_complete'), `analytics events were captured for checking (${gaEvents.length})`);
+check(badEvents.length === 0 && leaks.length === 0, `analytics never carries meter data, results or file names${badEvents.length + leaks.length ? ': ' + JSON.stringify([...badEvents, ...leaks]) : ''}`);
 check(external.length === 0, `no network requests to any other site during upload, analysis and export${external.length ? ': ' + [...new Set(external)].join(', ') : ''}`);
 check(pageErrors.length === 0, `no script errors${pageErrors.length ? ': ' + pageErrors.join(' | ') : ''}`);
 console.log(JSON.stringify({ passed: passed.length, failed: errors.length, errors, passedChecks: passed }, null, 2));

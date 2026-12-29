@@ -43,6 +43,8 @@ const indexable = [];
 const localTarget = (from, ref) => {
   const clean = ref.split(/[?#]/)[0];
   if (!clean) return null;
+  // A leading / means the site root, not the root of this computer's disk.
+  if (clean.startsWith('/')) return path.join(root, clean);
   return path.resolve(path.dirname(path.join(root, from)), clean);
 };
 

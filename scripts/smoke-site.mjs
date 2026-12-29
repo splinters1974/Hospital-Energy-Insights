@@ -67,9 +67,10 @@ try {
     const external = [];
     page.on('pageerror', (e) => pageErrors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') pageErrors.push(m.text()); });
-    // Cloudflare Web Analytics is the one outside service the site pages use (never the analyser).
-    // It is served a stand-in here, so the test never depends on Cloudflare being reachable.
-    const analytics = /^https:\/\/(static\.)?cloudflareinsights\.com\//;
+    // The only outside services the pages use are Google Analytics and (not on the analyser)
+    // Cloudflare Web Analytics, both described in the privacy notice. They are served a stand-in
+    // here, so test runs are never counted as visits. Any other host still fails.
+    const analytics = /^https:\/\/((static\.)?cloudflareinsights\.com|www\.googletagmanager\.com|([a-z0-9-]+\.)*google-analytics\.com)\//;
     await context.route(analytics, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:') && !analytics.test(r.url())) external.push(r.url()); });
 
